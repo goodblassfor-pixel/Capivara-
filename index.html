@@ -41,7 +41,7 @@ button{font:800 17px system-ui,sans-serif;background:var(--acao);color:#fff;bord
 <div id="rank" style="display:none;position:fixed;inset:8% 6%;z-index:20;overflow:auto;background:var(--papel);color:var(--tinta);border:4px solid #ffc83d;border-radius:20px;padding:14px;text-align:center">
 <b style="font-size:20px">📒 Registro: modo sem moedas</b><p style="font-size:12px">Escreva um nome, salve e jogue no modo “sem moedas”. Online, o nome e o tempo ficam visíveis pra quem abrir o jogo.</p>
 <input id="apelido" maxlength="14" placeholder="Nome" aria-label="Nome" style="width:55%;padding:9px;font-size:16px;border-radius:10px;border:2px solid #888"> <button id="salvarNome">Salvar</button>
-<p><b>Neste celular</b> (toque no nome pra jogar com ele)</p><div id="locais"></div><p><b>Ranking online</b></p><button id="entrar">Entrar com Google</button><p id="estado" style="font-size:12px"></p><ol id="lista" style="text-align:left;padding-left:34px"></ol><button id="fecharRank">Fechar</button></div>
+<p><b>Neste celular</b> (toque no nome pra jogar com ele)</p><div id="locais"></div><p><b>Ranking online</b> (versão 2)</p><button id="entrar">Entrar com Google</button><p id="estado" style="font-size:12px"></p><ol id="lista" style="text-align:left;padding-left:34px"></ol><button id="fecharRank">Fechar</button></div>
 <button id="prancha"></button><button id="pausar" style="position:fixed;left:12px;bottom:16px;display:none">Pausar</button>
 <div id="menu"><h1>Capivara Expressa</h1><p id="msg">Deslize para mudar de faixa, pular ou rolar.</p>
 <div class="bicho"><button id="ant" aria-label="Anterior">◀</button><b id="nome"></b><button id="prox" aria-label="Próximo">▶</button></div>
@@ -489,7 +489,7 @@ function registrar(seg){if(!salvo.apelido)return;const f=ficha(salvo.apelido);f.
 function locais(){const d=$('locais');d.textContent='';[...(salvo.registros||[])].sort((a,b)=>b.melhor-a.melhor).forEach(f=>{const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin:5px 0;padding:8px;font-size:13px'+(f.nome===salvo.apelido?';outline:3px solid #ffc83d':'');b.textContent=`${f.nome}: recorde ${tempo(f.melhor)} | total ${tempo(f.total)} | ${f.partidas} partidas`;b.onclick=()=>{salvo.apelido=f.nome;salvar();$('apelido').value=f.nome;locais();enviar()};d.appendChild(b)})}
 const estado=x=>$('estado').textContent=x;
 // COLE AQUI a configuração do seu projeto Firebase
-const FIREBASE_CONFIG={apiKey:'',authDomain:'',projectId:'',appId:''};
+const FIREBASE_CONFIG={apiKey:'AIzaSyBQvBEBgReGzyi5UyDuutXViy5cM3Ifrrg',authDomain:'capivara-5e2c6.firebaseapp.com',projectId:'capivara-5e2c6',appId:'1:554500717277:web:3fa9d58531aa697ccd7934'};
 let fb=null,usuario=null;
 const nuvem=(async()=>{if(!FIREBASE_CONFIG.apiKey)return;try{const u='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
  const[A,U,F]=await Promise.all([import(u+'app.js'),import(u+'auth.js'),import(u+'firestore.js')]),app=A.initializeApp(FIREBASE_CONFIG);
