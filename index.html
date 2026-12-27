@@ -49,17 +49,18 @@ button,#menu button,#menu .bicho button,#menu #ir,#testar{background:var(--bt,#4
 <div id="placar"></div>
 <div id="aviso" style="position:fixed;top:25%;left:10%;right:10%;text-align:center;background:var(--papel);color:var(--tinta);border-radius:14px;padding:12px;font-weight:800;display:none;pointer-events:none"></div><div id="fala" style="position:fixed;top:112px;left:6%;right:6%;background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:12px;font-weight:800;text-align:center;display:none;pointer-events:none"></div><button id="testar" style="position:fixed;top:56px;right:10px;z-index:5;font-size:18px">🛸 Testar nave</button><button id="abrirRank" style="position:fixed;top:56px;left:10px;z-index:5;font-size:13px;padding:8px 12px">📒 Registro</button>
 <button id="abrirTop" style="position:fixed;top:104px;left:10px;z-index:5;font-size:13px;padding:8px 12px">🏆 Top 20</button>
-<div id="top" style="display:none;position:fixed;inset:8% 6%;z-index:21;overflow:auto;background:#141414;color:#eee;border:3px solid #777;border-radius:20px;padding:14px;text-align:center"><b style="font-size:22px">🏆 Top 20</b><p style="font-size:12px">Mais tempo sem pegar moeda</p><p id="topInfo"></p><ol id="lista" style="text-align:left;padding-left:36px;line-height:2"></ol><button id="fecharTop">Fechar</button></div>
+<div id="top" style="display:none;position:fixed;inset:8% 6%;z-index:21;overflow:auto;background:#141414;color:#eee;border:3px solid #777;border-radius:20px;padding:14px;text-align:center"><b style="font-size:22px">🏆 Top 20</b><p style="font-size:12px">Mais tempo sem pegar moeda</p><p id="topInfo"></p><ol id="lista" style="text-align:left;padding-left:36px;line-height:2"></ol><div id="adm" style="display:none;border:1px solid #777;border-radius:12px;padding:8px;margin:10px 0"><b>👑 Painel do dono</b><p><input id="admNome" maxlength="14" placeholder="Nome do jogador" style="width:90%;padding:8px"></p><p><input id="admTag" maxlength="12" placeholder="Tag (ex.: Doador)" style="width:55%;padding:8px"> <input id="admCor" type="color" value="#ffd23a" aria-label="Cor da tag"></p><button id="admDar">Dar tag</button> <button id="admTirar">Tirar</button><p id="admMsg"></p></div><button id="fecharTop">Fechar</button></div>
+<div id="doacao" style="display:none;position:fixed;inset:12% 8%;z-index:25;overflow:auto;background:#141414;color:#eee;border:3px solid #777;border-radius:20px;padding:16px;text-align:center"><b style="font-size:20px">💝 Ajude o jogo</b><div id="pix"></div><button id="fecharDoar">Fechar</button></div>
 <div id="rank" style="display:none;position:fixed;inset:8% 6%;z-index:20;overflow:auto;background:var(--papel);color:var(--tinta);border:4px solid #ffc83d;border-radius:20px;padding:14px;text-align:center">
 <b style="font-size:20px">📒 Registro: modo sem moedas</b><p style="font-size:12px">Escreva um nome, salve e jogue no modo “sem moedas”. Online, o nome e o tempo ficam visíveis pra quem abrir o jogo.</p>
 <input id="apelido" maxlength="14" placeholder="Nome" aria-label="Nome" style="width:55%;padding:9px;font-size:16px;border-radius:10px;border:2px solid #888"> <button id="salvarNome">Salvar</button>
-<p><b>Neste celular</b> (toque no nome pra jogar com ele)</p><div id="locais"></div><p><b>Ranking online</b> (versão 8)</p><button id="entrar">Entrar com Google</button><p id="estado" style="font-size:12px"></p><button id="fecharRank">Fechar</button></div>
+<p><b>Neste celular</b> (toque no nome pra jogar com ele)</p><div id="locais"></div><p><b>Ranking online</b> (versão 12)</p><button id="entrar">Entrar com Google</button><p id="estado" style="font-size:12px"></p><button id="fecharRank">Fechar</button></div>
 <button id="engr" aria-label="Configurações">⚙️</button><div id="setas"><button data-d="e">◀</button><button data-d="c">▲</button><button data-d="b">▼</button><button data-d="d">▶</button></div>
 <div id="cfg"><button id="voltar">✖ Voltar</button><div id="abas"></div><div id="vitrine"><button id="vAnt">◀</button><b id="vNome"></b><button id="vProx">▶</button><button id="usar"></button></div><div id="secoes"></div></div>
 <button id="prancha"></button><button id="pausar" style="position:fixed;left:12px;bottom:16px;display:none">Pausar</button>
 <div id="menu"><h1>Capivara Expressa</h1><p id="msg">Deslize para mudar de faixa, pular ou rolar.</p>
 <div class="bicho"><button id="ant" aria-label="Anterior">◀</button><b id="nome"></b><button id="prox" aria-label="Próximo">▶</button></div>
-<button id="ir"></button><p id="missao"></p>
+<button id="ir"></button><button id="doar" style="width:100%;margin:4px 0">💝 Doar pra ajudar o jogo</button><p id="missao"></p>
 <div class="grade"><button id="modo">Modo: normal</button><button id="mapa">Mapa: Vila</button><button id="chapeu">Chapéu</button>
 <button id="lojaP">+1 prancha (80)</button><button id="lojaE">Escudo (60)</button><button id="rastro">Rastro: não</button>
 <button id="mudo">Som: ligado</button><button id="vibra">Vibrar: sim</button><button id="cheia">Tela cheia</button></div></div>
@@ -103,7 +104,7 @@ return mul(P,[x.x,y.x,z.x,0,x.y,y.y,z.y,0,x.z,y.z,z.z,0,d(x),d(y),d(z),1])}}
 class Luz extends O{constructor(a,b,c){super();if(c===undefined)this.intensity=b;else this.intensity=c}}
 class Sol extends Luz{constructor(a,i){super(a,i);this.sol=true}}
 class Mat{constructor({color}){this.rgb=[(color>>16&255)/255,(color>>8&255)/255,(color&255)/255]}}
-class Ren{constructor(){const c=this.domElement=document.createElement('canvas'),g=this.g=c.getContext('webgl',{antialias:true,alpha:true});this.pr=1;
+class Ren{constructor(){const c=this.domElement=document.createElement('canvas'),g=this.g=c.getContext('webgl',{antialias:true,alpha:true,powerPreference:'high-performance'});this.pr=1;
 const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},p=g.createProgram();
 g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec3 p,n;uniform mat4 V,M;uniform float S;uniform vec3 L;varying float a;varying float h;varying float f;void main(){mat3 m=mat3(M);vec3 k=normalize(m*(n/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));h=k.y*.5+.5;a=max(dot(k,L),0.)*S;gl_Position=V*M*vec4(p,1.);f=clamp((gl_Position.w-28.)/65.,0.,1.);}'));
 g.attachShader(p,sh(g.FRAGMENT_SHADER,'precision mediump float;uniform vec3 C,F;uniform float H,A;varying float f;varying float a;varying float h;void main(){gl_FragColor=vec4(C*(mix(vec3(.4,.34,.32),vec3(1.),h)*H+a),1.);gl_FragColor.rgb=mix(gl_FragColor.rgb,F,f);gl_FragColor.a=A;}'));
@@ -241,7 +242,7 @@ $('ant').onclick=()=>trocar(-1);$('prox').onclick=()=>trocar(1);
 $('ir').onclick=()=>{
  if(!salvo.tem.includes(sel)){const p=skins[sel][1];if(salvo.moedas<p){$('msg').textContent=`Faltam ${p-salvo.moedas} moedas.`;return}salvo.moedas-=p;salvo.tem.push(sel)}
  salvo.sk=sel;salvar();cam.clearViewOffset();try{audio=audio||new AudioContext();audio.resume()}catch(e){}caindo=tropeco=balanco=amassa=0;estrelas.visible=false;itens.forEach(i=>cena.remove(i.g));itens=[];
- pista=anterior=y=vy=rola_=pulo=pontos=moedas=falta=segura=imune=0;ocup=[0,0,0];pranchas=2;pod={};vel=modo===3?25:15;relogio=60;criar(sel);jogando=true;espera=5.4;festa=0;calar();proxFala=6;abd=0;vidas=0;lento=0;tempoJogo=testeNave?117:0;$('engr').style.display=$('cfg').style.display=$('testar').style.display=$('abrirRank').style.display=$('rank').style.display=$('abrirTop').style.display=$('top').style.display='none';tSem=0;testeNave=false;foiNave=false;nave=0;interior.visible=false;if(mapa===9){mapa=mapaAntes;pintar()}escreverNome(skins[sel][0]);pranchas+=salvo.extra||0;salvo.extra=0;if(salvo.escudo){pod.Escudo=15;salvo.escudo=false}salvar();bicho.scale.setScalar(.68);sb.position.set(0,.03,0);cam.position.set(0,3.9,6);cam.lookAt(0,1,-5);
+ pista=anterior=y=vy=rola_=pulo=pontos=moedas=falta=segura=imune=0;ocup=[0,0,0];pranchas=2;pod={};vel=modo===3?25:15;relogio=60;criar(sel);jogando=true;espera=5.4;festa=0;calar();proxFala=6;abd=0;vidas=0;lento=0;tempoJogo=testeNave?117:0;$('doacao').style.display=$('engr').style.display=$('cfg').style.display=$('testar').style.display=$('abrirRank').style.display=$('rank').style.display=$('abrirTop').style.display=$('top').style.display='none';tSem=0;testeNave=false;foiNave=false;nave=0;interior.visible=false;if(mapa===9){mapa=mapaAntes;pintar()}escreverNome(skins[sel][0]);pranchas+=salvo.extra||0;salvo.extra=0;if(salvo.escudo){pod.Escudo=15;salvo.escudo=false}salvar();bicho.scale.setScalar(.68);sb.position.set(0,.03,0);cam.position.set(0,3.9,6);cam.lookAt(0,1,-5);
  $('menu').style.display='none';pausa=false;$('pausar').textContent='Pausar';$('pausar').style.display='block';$('prancha').style.display='block';rotulo();
 };
 function rotulo(){$('prancha').textContent=`Prancha ${pranchas}`}
@@ -275,7 +276,7 @@ function mover(d){if(nave>0)return;
  if(!jogando)return;
  if(caindo>0)return;
  if(d==='e'||d==='d'){const n=Math.max(-1,Math.min(1,pista+(d==='e'?-1:1)));if(n===pista)tropecar();else{anterior=pista;pista=n}}
- if(d==='c'){pulo=.18;som(300,620);conta('pulo',1)}
+ if(d==='c'){pulo=.26;som(300,620);conta('pulo',1)}
  if(d==='b'){rola_=.6;pulo=0;vy=Math.min(vy,-14);conta('rola',1)}
 }
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const d={ArrowLeft:'e',ArrowRight:'d',ArrowUp:'c',ArrowDown:'b'}[e.key];if(d){e.preventDefault();if(!e.repeat)mover(d)}if(e.code==='Space'){e.preventDefault();usarPrancha()}});
@@ -519,14 +520,14 @@ let tSem=0,db=null,meuId=null,ouvindo=false;
 function tempo(x){const n=Math.floor(Number(x)||0);return `${Math.floor(n/60)} min ${String(n%60).padStart(2,'0')} s`}
 function ficha(n){const l=salvo.registros||(salvo.registros=[]);let f=l.find(q=>q.nome===n);if(!f){f={nome:n,melhor:l.length?0:salvo.tempoSem||0,total:0,partidas:0};l.push(f)}return f}
 function registrar(seg){if(!salvo.apelido)return;const f=ficha(salvo.apelido);f.melhor=Math.max(f.melhor,seg);f.total+=seg;f.partidas++;salvar()}
-function locais(){const d=$('locais');d.textContent='';[...(salvo.registros||[])].sort((a,b)=>b.melhor-a.melhor).forEach(f=>{const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin:5px 0;padding:8px;font-size:13px'+(f.nome===salvo.apelido?';outline:3px solid #ffc83d':'');b.textContent=`${f.nome}: recorde ${tempo(f.melhor)} | total ${tempo(f.total)} | ${f.partidas} partidas`;b.onclick=()=>{salvo.apelido=f.nome;salvar();$('apelido').value=f.nome;locais();enviar()};d.appendChild(b)})}
+function locais(){const d=$('locais');d.textContent='';[...(salvo.registros||[])].sort((a,b)=>b.melhor-a.melhor).forEach(f=>{const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin:5px 0;padding:8px;font-size:13px'+(f.nome===salvo.apelido?';outline:3px solid #ffc83d':'');b.textContent=`${usuario&&usuario.uid===donoUid?'👑 (Dono) ':''}${f.nome}: recorde ${tempo(f.melhor)} | total ${tempo(f.total)} | ${f.partidas} partidas`;b.onclick=()=>{salvo.apelido=f.nome;salvar();$('apelido').value=f.nome;locais();enviar()};d.appendChild(b)})}
 const estado=x=>$('estado').textContent=x;
 // COLE AQUI a configuração do seu projeto Firebase
 const FIREBASE_CONFIG={apiKey:'AIzaSyBQvBEBgReGzyi5UyDuutXViy5cM3Ifrrg',authDomain:'capivara-5e2c6.firebaseapp.com',projectId:'capivara-5e2c6',appId:'1:554500717277:web:3fa9d58531aa697ccd7934'};
 let fb=null,usuario=null;
 const nuvem=(async()=>{if(!FIREBASE_CONFIG.apiKey)return;try{const u='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
  const[A,U,F]=await Promise.all([import(u+'app.js'),import(u+'auth.js'),import(u+'firestore.js')]),app=A.initializeApp(FIREBASE_CONFIG);
- fb={U,F,auth:U.getAuth(app)};db=F.getFirestore(app);U.onAuthStateChanged(fb.auth,x=>{usuario=x;if(x)F.setDoc(F.doc(db,'config','dono'),{uid:x.uid}).catch(()=>{});$('entrar').textContent=x?'Sair do Google':'Entrar com Google';enviar()})}catch(e){db=null}})();
+ fb={U,F,auth:U.getAuth(app)};db=F.getFirestore(app);U.onAuthStateChanged(fb.auth,x=>{usuario=x;painel();if(x)F.setDoc(F.doc(db,'config','dono'),{uid:x.uid}).catch(()=>{});$('entrar').textContent=x?'Sair do Google':'Entrar com Google';enviar()})}catch(e){db=null}})();
 $('entrar').onclick=async()=>{if(!fb){estado(FIREBASE_CONFIG.apiKey?'Ainda carregando ou sem internet.':'Ranking ainda não configurado.');return}
  try{if(usuario)await fb.U.signOut(fb.auth);else await fb.U.signInWithPopup(fb.auth,new fb.U.GoogleAuthProvider())}catch(e){estado('Não deu pra entrar. Abra o site no Chrome ou Safari.')}};
 const limpo=n=>n.replace(/[^\p{L}\p{N} _-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14).replace(/^_+|_+$/g,'').trim();
@@ -536,15 +537,23 @@ async function reservar(n){if(!db)return 'ok';const d=fb.F.doc(db,'nomes',n.toLo
 function avisoNome(t){estado(t);$('apelido').style.borderColor='#e23';$('estado').scrollIntoView({block:'nearest'})}
 async function enviar(){const meu=salvo.apelido?ficha(salvo.apelido).melhor:0;if(!db||!usuario||!salvo.apelido)return;
  const nome=salvo.apelido,q=await reservar(nome);if(q==='usado'){avisoNome(`Nome já em uso: “${nome}”. Escolha outro.`);return}if(q==='erro'){estado('Não deu pra conferir o nome.');return}if(!meu)return;
- try{const d=fb.F.doc(db,'rank',usuario.uid),x=await fb.F.getDoc(d),antigo=x.exists()?x.data():null;if(antigo&&antigo.seg>=meu&&await reservar(antigo.nome)==='ok')return;
+ try{const d=fb.F.doc(db,'rank',usuario.uid),x=await fb.F.getDoc(d),antigo=x.exists()?x.data():null;if(antigo&&antigo.seg>=meu&&antigo.nome===nome)return;
   await fb.F.setDoc(d,{nome,seg:Math.max(meu,antigo?Number(antigo.seg)||0:0)})}catch(e){estado('Não deu pra enviar seu tempo.')}}
 let donoUid=null,ultimos=[];
-function linhas(v){ultimos=v;const vistos=new Set();v=v.filter(q=>{const k=String(q.nome).toLowerCase();return!vistos.has(k)&&vistos.add(k)});$('topInfo').textContent=v.length?'':'Ninguém no ranking ainda.';const l=$('lista');l.textContent='';v.forEach(q=>{const i=document.createElement('li');i.textContent=`${q.id&&q.id===donoUid?'👑 ':''}${String(q.nome).slice(0,14)}${q.id&&q.id===donoUid?' (Dono)':''}: ${tempo(q.seg)}`;l.appendChild(i)})}
+let tags={};
+// Depois: coloque aqui sua chave Pix, a imagem do QR Code e o link do Discord
+const PIX='',QRCODE='',DISCORD='';
+function doacao(){const d=$('pix');d.textContent='';const p=t=>{const e=document.createElement('p');e.textContent=t;d.appendChild(e)};
+ if(!PIX){p('Em breve: chave Pix e QR Code.');return}p('Chave Pix: '+PIX);if(QRCODE){const i=document.createElement('img');i.src=QRCODE;i.alt='QR Code do Pix';i.style.maxWidth='80%';d.appendChild(i)}p('Peça ajuda de um responsável antes de pagar.');if(DISCORD)p('Depois, mande o comprovante no Discord: '+DISCORD)}
+function painel(){}
+async function darTag(tirar){const n=limpo($('admNome').value).toLowerCase(),t=$('admTag').value.trim().slice(0,12);if(!n||!tirar&&!t){$('admMsg').textContent='Escreva o nome e a tag.';return}
+ try{const d=fb.F.doc(db,'tags',n);if(tirar)await fb.F.deleteDoc(d);else await fb.F.setDoc(d,{texto:t,cor:$('admCor').value});$('admMsg').textContent=tirar?'Tag removida.':'Tag dada!'}catch(e){$('admMsg').textContent='Não deu. Confira as regras e sua conta.'}}
+function linhas(v){ultimos=v;const vistos=new Set();v=v.filter(q=>{const k=String(q.nome).toLowerCase();return!vistos.has(k)&&vistos.add(k)});$('topInfo').textContent=v.length?'':'Ninguém no ranking ainda.';const l=$('lista');l.textContent='';v.forEach(q=>{const i=document.createElement('li');i.textContent=`${q.id&&q.id===donoUid?'👑 ':''}${String(q.nome).slice(0,14)}${q.id&&q.id===donoUid?' (Dono)':''}: ${tempo(q.seg)}`;const g=tags[String(q.nome).toLowerCase()];if(g&&(!g.ate||g.ate>Date.now())){const x=document.createElement('b');x.textContent=` [${g.texto}]`;x.style.color=g.cor;i.appendChild(x)}l.appendChild(i)})}
 async function abrirRanking(){$('rank').style.display='block';$('apelido').value=salvo.apelido||'';locais();estado('Carregando...');await nuvem;
  if(!db){estado(FIREBASE_CONFIG.apiKey?'Sem conexão com o ranking.':'Ranking ainda não configurado.');return}
- estado(usuario?'':'Entre com o Google pra colocar seu tempo.');enviar();if(ouvindo)return;ouvindo=true;const F=fb.F;F.onSnapshot(F.doc(db,'config','dono'),x=>{donoUid=x.exists()?x.data().uid:null;if(ultimos.length)linhas(ultimos)},()=>{});
+ estado(usuario?'':'Entre com o Google pra colocar seu tempo.');enviar();if(ouvindo)return;ouvindo=true;const F=fb.F;F.onSnapshot(F.collection(db,'tags'),q=>{tags={};q.docs.forEach(d=>tags[d.id]=d.data());if(ultimos.length)linhas(ultimos)},()=>{});F.onSnapshot(F.doc(db,'config','dono'),x=>{donoUid=x.exists()?x.data().uid:null;painel();if(ultimos.length)linhas(ultimos)},()=>{});
  F.onSnapshot(F.query(F.collection(db,'rank'),F.orderBy('seg','desc'),F.limit(20)),q=>linhas(q.docs.map(d=>({...d.data(),id:d.id}))),()=>{ouvindo=false;estado('Não consegui carregar o ranking.')})}
-$('abrirRank').onclick=abrirRanking;$('abrirTop').onclick=()=>{abrirRanking();$('rank').style.display='none';$('top').style.display='block';if(!$('lista').children.length)$('topInfo').textContent='Carregando... precisa de internet.'};$('fecharTop').onclick=()=>$('top').style.display='none';$('fecharRank').onclick=()=>$('rank').style.display='none';
+$('abrirRank').onclick=abrirRanking;$('doar').onclick=()=>{doacao();$('doacao').style.display='block'};$('fecharDoar').onclick=()=>$('doacao').style.display='none';$('admDar').onclick=()=>darTag(false);$('admTirar').onclick=()=>darTag(true);$('abrirTop').onclick=()=>{abrirRanking();$('rank').style.display='none';$('top').style.display='block';if(!$('lista').children.length)$('topInfo').textContent='Carregando... precisa de internet.'};$('fecharTop').onclick=()=>$('top').style.display='none';$('fecharRank').onclick=()=>$('rank').style.display='none';
 $('salvarNome').onclick=async()=>{const n=limpo($('apelido').value);if(!n){avisoNome('Escreva um nome com letras ou números.');return}
  await nuvem;const q=await reservar(n);if(q==='usado'){avisoNome(usuario?'Nome já em uso. Escolha outro.':'Nome já em uso. Se for seu, entre com o Google antes.');return}
  if(q==='erro'){avisoNome('Não deu pra conferir o nome. Tente de novo.');return}
@@ -580,7 +589,7 @@ var ctlSetas=()=>{};
 (()=>{
 const CORES=[['Cinza','#4a4a4a','#777'],['Preto','#181818','#333'],['Azul','#1f5fbf','#2f86e8'],['Verde','#1f7a3a','#2fae52'],['Vermelho','#a3262d','#d63a42'],['Roxo','#5b2fa8','#8250d8'],['Rosa','#b82a68','#e8467c']];
 const cfg=salvo.cfg||(salvo.cfg={sat:100,bri:100,res:1,semPart:false,semSombra:false,ceu:0,cor:0,botoes:false});
-function aplicar(){r.domElement.style.filter=`saturate(${cfg.sat}%) brightness(${cfg.bri}%)`;r.setPixelRatio(Math.min(devicePixelRatio,[.6,1.25,1.75,2.5][cfg.res]));ajustar();r.semSombra=cfg.semSombra;
+function aplicar(){r.domElement.style.filter=cfg.sat===100&&cfg.bri===100?'':`saturate(${cfg.sat}%) brightness(${cfg.bri}%)`;r.setPixelRatio(Math.min(devicePixelRatio,[.6,1.25,1.75,2.5][cfg.res]));ajustar();r.semSombra=cfg.semSombra;
  const c=CORES[cfg.cor],e=document.documentElement;if(e){e.style.setProperty('--bt',c[1]);e.style.setProperty('--bt2',c[2])}ceu(0);salvar()}
 function criarEl(tag,pai,txt){const e=document.createElement(tag);if(txt)e.textContent=txt;pai.appendChild(e);return e}
 const secoes={},ABAS=[['graf','🖥️ Gráficos'],['skin','🧍 Skins e mapas'],['cor','🎨 Cores'],['jogo','🎮 Jogo']];
@@ -750,6 +759,63 @@ function quadro(t){
  r.render(cena,cam);requestAnimationFrame(quadro);
 }
 criar(sel);if(salvo.dia!==new Date().toDateString()){salvo.dia=new Date().toDateString();salvo.moedas+=50;salvar();$('msg').textContent='Presente do dia: +50 moedas!'}menu();requestAnimationFrame(quadro);
+;(()=>{
+const h=(t,p,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.style.cssText=c;p.appendChild(e);return e};
+const CAIXA='display:none;position:fixed;inset:6% 4%;z-index:30;background:#141414;color:#eee;border:3px solid #777;border-radius:18px;padding:10px;overflow:auto;text-align:center';
+const soc=h('div',document.body,'',CAIXA),adm=h('div',document.body,'',CAIXA);
+const bChat=h('button',document.body,'💬','position:fixed;top:104px;right:10px;z-index:6;font-size:22px;padding:8px 14px');
+const bDono=h('button',document.body,'👑 DONO','position:fixed;top:152px;right:10px;z-index:6;font-size:22px;padding:8px 14px;display:none');
+let parar=()=>{},amizades=[],eu=null;
+const souDono=()=>!!(usuario&&usuario.uid===donoUid),par=o=>[usuario.uid,o].sort().join('_');
+const PALAVRAS=/\b(porra|caralho|merda|puta|fdp|buceta|cuz[aã]o|viado|foda|pqp|vsf)\w*/gi,limpa=t=>t.replace(PALAVRAS,'***').trim().slice(0,200);
+const quando=t=>t&&t.toDate?t.toDate().toLocaleDateString('pt-BR'):'agora';
+const valida=g=>g&&(!g.ate||g.ate>Date.now());
+function topo(titulo){parar();parar=()=>{};soc.textContent='';soc.style.display='block';const n=h('div',soc,'','display:flex;gap:6px');
+ for(const[x,f]of[['🌎 Global',global_],['👥 Amigos',amigos],['🙂 Meu perfil',()=>perfil(usuario.uid)],['✖',()=>{parar();soc.style.display='none'}]])h('button',n,x,'flex:1;font-size:12px;padding:8px 2px').onclick=f;
+ h('h3',soc,titulo)}
+function pronto(){topo('Chat');if(!db){h('p',soc,'Sem internet ou chat ainda carregando.');return false}
+ if(!usuario){h('p',soc,'Entre com o Google em ⚙️ → Jogo → Registro.');return false}
+ if(!salvo.apelido){h('p',soc,'Salve um nome no Registro primeiro.');return false}return true}
+function conversa(titulo,caminho,privado){topo(titulo);const lista=h('div',soc,'','height:52vh;overflow:auto;text-align:left;font-size:14px'),linha=h('div',soc,'','display:flex;gap:6px;margin-top:8px'),i=h('input',linha,'','flex:1;padding:10px;font-size:16px;min-width:0'),b=h('button',linha,'Enviar'),aviso=h('p',soc,'','font-size:12px');
+ i.maxLength=200;i.placeholder='Mensagem';let ultima=0;const F=fb.F,col=F.collection(db,...caminho);
+ const enviar_=async()=>{const texto=limpa(i.value);if(!texto||Date.now()-ultima<2000)return;ultima=Date.now();
+  if(await reservar(salvo.apelido)!=='ok'){aviso.textContent='Esse nome não é seu.';return}
+  try{await F.addDoc(col,{uid:usuario.uid,nome:salvo.apelido,texto,t:F.serverTimestamp()});i.value='';aviso.textContent=''}catch(e){aviso.textContent='Não enviou. Confira as regras ou se você foi silenciado.'}};
+ b.onclick=enviar_;i.onkeydown=e=>{if(e.key==='Enter')enviar_()};
+ parar=F.onSnapshot(F.query(col,F.orderBy('t'),F.limitToLast(40)),q=>{lista.textContent='';q.docs.forEach(d=>{const m=d.data();if((salvo.bloq||[]).includes(m.uid))return;const p=h('p',lista,'','margin:6px 0;overflow-wrap:anywhere'),g=tags[String(m.nome).toLowerCase()];
+   const n=h('b',p,(m.uid===donoUid?'👑 ':'')+m.nome,'cursor:pointer');n.onclick=()=>perfil(m.uid);if(valida(g))h('b',p,` [${g.texto}]`,'color:'+g.cor);h('span',p,': '+m.texto);
+   if(souDono()&&!privado)h('button',p,'🗑','padding:2px 6px;margin-left:6px').onclick=()=>F.deleteDoc(d.ref)});lista.scrollTop=1e6},()=>{aviso.textContent='Não consegui abrir o chat.'})}
+function global_(){if(pronto())conversa('Chat global',['chat'])}
+function amigos(){if(!pronto())return;topo('Amigos');if(!amizades.length)h('p',soc,'Toque num nome no chat ou no Top 20 pra adicionar.');
+ amizades.forEach(a=>{const o=a.membros.find(x=>x!==usuario.uid),nome=a.de===usuario.uid?a.nomePara:a.nomeDe,l=h('div',soc,'','display:flex;gap:6px;margin:6px 0;align-items:center');h('b',l,nome,'flex:1;text-align:left').onclick=()=>perfil(o);
+  if(a.ok)h('button',l,'💬 Conversar').onclick=()=>conversa(nome,['pv',par(o),'m'],true);
+  else if(a.de!==usuario.uid)h('button',l,'✔ Aceitar').onclick=()=>fb.F.updateDoc(fb.F.doc(db,'amizades',a.id),{ok:true}).then(()=>setTimeout(amigos,500));
+  else h('span',l,'aguardando');h('button',l,'✖').onclick=()=>fb.F.deleteDoc(fb.F.doc(db,'amizades',a.id)).then(()=>setTimeout(amigos,500))})}
+async function perfil(uid){if(!pronto())return;topo('Perfil');const F=fb.F;let p;try{const x=await F.getDoc(F.doc(db,'perfis',uid));p=x.exists()?x.data():null}catch(e){}
+ if(!p){h('p',soc,'Perfil ainda não criado. A pessoa precisa entrar na versão nova.');return}
+ h('h2',soc,(uid===donoUid?'👑 ':'')+p.nome);const g=tags[p.nome.toLowerCase()];if(valida(g))h('p',soc,`[${g.texto}]`+(g.ate?` até ${new Date(g.ate).toLocaleDateString('pt-BR')}`:''),'font-weight:800;color:'+g.cor);
+ const horas=s=>`${Math.floor(s/3600)} h ${Math.floor(s%3600/60)} min`;
+ h('p',soc,'Tempo jogando: '+horas(p.jogado||0));h('p',soc,'Recorde sem moedas: '+tempo(p.seg||0));h('p',soc,'No jogo desde: '+quando(p.desde));h('p',soc,'Visto por último: '+quando(p.visto));
+ if(uid===usuario.uid)return;const bloq=salvo.bloq||(salvo.bloq=[]);
+ if(!amizades.some(a=>a.membros.includes(uid))){const b=h('button',soc,'➕ Adicionar amigo');b.onclick=async()=>{try{await F.setDoc(F.doc(db,'amizades',par(uid)),{membros:[usuario.uid,uid],de:usuario.uid,nomeDe:salvo.apelido,nomePara:p.nome,ok:false});b.textContent='Pedido enviado'}catch(e){b.textContent='Não deu pra enviar'}}}
+ const bb=h('button',soc,bloq.includes(uid)?'Desbloquear':'🚫 Bloquear','margin:6px');bb.onclick=()=>{bloq.includes(uid)?bloq.splice(bloq.indexOf(uid),1):bloq.push(uid);salvar();perfil(uid)};
+ if(souDono()){h('button',soc,'🔇 Silenciar no chat').onclick=()=>F.setDoc(F.doc(db,'mudos',uid),{m:true});h('button',soc,'Tirar silêncio','margin:6px').onclick=()=>F.deleteDoc(F.doc(db,'mudos',uid))}}
+function painelDono(){adm.textContent='';adm.style.display='block';h('h3',adm,'👑 Painel do dono');const campo=(ph,max,tipo)=>{const i=h('input',h('p',adm),'','width:90%;padding:10px;font-size:16px');i.placeholder=ph;i.maxLength=max;if(tipo)i.type=tipo;return i};
+ const n=campo('Nome do jogador',14),t=campo('Tag (o que você quiser)',20),d=campo('Quantos dias? (vazio = pra sempre)',4,'number'),c=campo('',7,'color');c.value='#ffd23a';c.style.height='44px';const msg=h('p',adm);
+ const agir=async tirar=>{const k=limpo(n.value).toLowerCase(),texto=t.value.trim(),dias=Number(d.value)||0;if(!k||!tirar&&!texto){msg.textContent='Escreva o nome e a tag.';return}
+  try{const r_=fb.F.doc(db,'tags',k);if(tirar)await fb.F.deleteDoc(r_);else await fb.F.setDoc(r_,{texto,cor:c.value,ate:dias>0?Date.now()+dias*864e5:0});msg.textContent=tirar?'Tag removida.':'Tag dada!'}catch(e){msg.textContent='Não deu. Confira as regras.'}};
+ h('button',adm,'Dar tag').onclick=()=>agir(false);h('button',adm,'Tirar tag','margin:6px').onclick=()=>agir(true);h('button',adm,'Fechar').onclick=()=>adm.style.display='none'}
+bChat.onclick=global_;bDono.onclick=painelDono;
+async function salvarPerfil(){if(!db||!usuario||!salvo.apelido||await reservar(salvo.apelido)!=='ok')return;const F=fb.F,d=F.doc(db,'perfis',usuario.uid);
+ try{const x=await F.getDoc(d),a=x.exists()?x.data():{};await F.setDoc(d,{nome:salvo.apelido,desde:a.desde||F.serverTimestamp(),visto:F.serverTimestamp(),jogado:Math.max(a.jogado||0,salvo.jogado||0),seg:Math.max(a.seg||0,ficha(salvo.apelido).melhor||0)})}catch(e){}}
+function ligar(){const F=fb.F;let off=[];fb.U.onAuthStateChanged(fb.auth,u=>{off.forEach(f=>f());off=[];amizades=[];if(!u)return;setTimeout(salvarPerfil,800);const n=()=>{};
+ off=[F.onSnapshot(F.doc(db,'config','dono'),x=>donoUid=x.exists()?x.data().uid:null,n),F.onSnapshot(F.collection(db,'tags'),q=>{tags={};q.docs.forEach(d=>tags[d.id]=d.data())},n),
+  F.onSnapshot(F.query(F.collection(db,'amizades'),F.where('membros','array-contains',u.uid)),q=>{amizades=q.docs.map(d=>({id:d.id,...d.data()}));bChat.textContent=amizades.some(a=>!a.ok&&a.de!==u.uid)?'💬❗':'💬'},n)]})}
+nuvem.then(()=>{if(db&&fb.U)ligar()});
+let antesJogando=false,seg_=0;setInterval(()=>{if(jogando&&!pausa){salvo.jogado=(salvo.jogado||0)+1;if(++seg_%15===0)salvar()}
+ bChat.style.display=jogando?'none':'';bDono.style.display=!jogando&&souDono()?'':'none';if(jogando){soc.style.display=adm.style.display='none';parar();parar=()=>{}}
+ if(antesJogando&&!jogando){salvar();salvarPerfil()}antesJogando=jogando},1000);
+})();
 </script>
 </body>
 </html>
